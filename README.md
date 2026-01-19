@@ -8,7 +8,6 @@ kiro-cliを使用したポケモン対戦支援システムです。日本語で
 2. **ダメージ計算**: @smogon/calcによる正確なダメージ計算（レベル50、タイプ相性考慮）
 3. **Wiki検索**: ポケモンWikiから技・特性の詳細仕様を検索
 4. **確率計算**: 命中率、急所率、複合確率の計算
-5. **キャッシュ管理**: 高速レスポンスのための自動キャッシュ
 
 ## アーキテクチャ
 
@@ -21,21 +20,15 @@ graph TD
     Main -->|技・特性の仕様| Wiki[wiki-search<br/>ポケモンWiki]
     Main -->|確率計算| Prob[probability<br/>確率計算]
     
-    Info -->|キャッシュ| Cache[cache-manager<br/>キャッシュ管理]
-    Wiki -->|キャッシュ| Cache
-    
     Calc -->|Node.js実行| Script[scripts/damage_calc.js]
     
     Info -->|API| PokeAPI[PokeAPI]
     Wiki -->|Web検索| PokemonWiki[ポケモンWiki]
-    
-    Cache -->|保存| CacheDir[.cache/pokemon/]
 ```
 
-**6つのエージェント構成**（メイン1つ + サブ5つ）:
+**5つのエージェント構成**（メイン1つ + サブ4つ）:
 
 - `pokemon-battle-assistant`: メインエージェント（質問を適切なサブエージェントに振り分け）
-- `cache-manager`: データキャッシュ管理
 - `pokemon-info`: PokeAPI連携
 - `wiki-search`: ポケモンWiki検索
 - `probability`: 確率計算
@@ -160,10 +153,8 @@ pokemon/
 ├── .kiro/
 │   ├── agents/              # サブエージェント定義
 │   └── steering/            # ステアリングファイル
-├── .cache/pokemon/          # キャッシュデータ
 ├── scripts/
 │   └── damage_calc.js       # ダメージ計算スクリプト
-├── config.json              # 設定ファイル
 └── package.json             # Node.js依存関係
 ```
 
@@ -172,17 +163,8 @@ pokemon/
 - **kiro-cli**: エージェントフレームワーク
 - **@smogon/calc**: ダメージ計算ライブラリ
 - **PokeAPI**: ポケモンデータAPI
+- **pokedb.tokyo**: 対戦環境トレンドデータ
 - **Node.js 18+**: ダメージ計算実行環境
-
-## キャッシュ戦略
-
-- ポケモンデータ: 7日間
-- Wiki情報: 24時間
-- ダメージ計算: キャッシュなし（毎回計算）
-
-## 設定
-
-`config.json`でキャッシュTTL、APIエンドポイント、レート制限を設定できます。
 
 ## 開発
 
@@ -191,12 +173,6 @@ pokemon/
 1. `.kiro/agents/`に新しいエージェント定義を作成
 2. 入力形式、出力形式、処理手順を記述
 3. `kiro-cli chat --agent`でテスト
-
-### キャッシュのクリア
-
-```bash
-rm -rf .cache/pokemon/*
-```
 
 ## ライセンス
 

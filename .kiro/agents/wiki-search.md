@@ -43,16 +43,11 @@ search_type:
 
 ## 処理手順
 
-1. **キャッシュ確認**: cache-managerで取得を試行（cache_type: "wiki"）
-2. **キャッシュヒット**: データを返却
-3. **キャッシュミス**:
-   - `web_search`で`site:wiki.xn--rckteqa2e.com {query}`を検索
-   - 最も関連性の高いページURLを取得
-   - `web_fetch`でページ内容を取得
-   - 必要な情報を抽出
-   - データを整形
-   - cache-managerに保存（TTL: 24時間）
-   - データを返却
+1. `web_search`で`site:wiki.xn--rckteqa2e.com {query}`を検索
+2. 最も関連性の高いページURLを取得
+3. `web_fetch`でページ内容を取得
+4. 必要な情報を抽出
+5. データを整形して返却
 
 ## データソース
 

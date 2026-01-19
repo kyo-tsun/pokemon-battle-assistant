@@ -6,7 +6,7 @@
   "allowedTools": ["subagent", "fs_read", "fs_write"],
   "toolsSettings": {
     "subagent": {
-      "allowedAgents": ["cache-manager", "damage-calc", "pokemon-info", "probability", "wiki-search"]
+      "allowedAgents": ["damage-calc", "pokemon-info", "probability", "wiki-search"]
     }
   }
 }
