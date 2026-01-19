@@ -1,0 +1,12 @@
+{
+  "name": "pokemon-battle-assistant",
+  "description": "Pokemon battle support main agent",
+  "prompt": "file://pokemon-battle-assistant.md",
+  "tools": ["subagent", "fs_read", "fs_write"],
+  "allowedTools": ["subagent", "fs_read", "fs_write"],
+  "toolsSettings": {
+    "subagent": {
+      "allowedAgents": ["cache-manager", "damage-calc", "pokemon-info", "probability", "wiki-search"]
+    }
+  }
+}

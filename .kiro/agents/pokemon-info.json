@@ -1,0 +1,7 @@
+{
+  "name": "pokemon-info",
+  "description": "Pokemon information search agent using PokeAPI",
+  "prompt": "file://pokemon-info.md",
+  "tools": ["web_search", "web_fetch", "fs_read", "fs_write"],
+  "allowedTools": ["web_search", "web_fetch", "fs_read", "fs_write"]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "wiki-search",
+  "description": "Pokemon Wiki search agent for move and ability details",
+  "prompt": "file://wiki-search.md",
+  "tools": ["web_search", "web_fetch", "fs_read", "fs_write"],
+  "allowedTools": ["web_search", "web_fetch", "fs_read", "fs_write"]
+}

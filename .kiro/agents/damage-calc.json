@@ -1,0 +1,7 @@
+{
+  "name": "damage-calc",
+  "description": "Pokemon damage calculator using @smogon/calc",
+  "prompt": "file://damage-calc.md",
+  "tools": ["execute_bash"],
+  "allowedTools": ["execute_bash"]
+}

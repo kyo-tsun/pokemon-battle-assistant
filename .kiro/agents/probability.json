@@ -1,0 +1,7 @@
+{
+  "name": "probability",
+  "description": "Probability calculator for Pokemon battles",
+  "prompt": "file://probability.md",
+  "tools": [],
+  "allowedTools": []
+}

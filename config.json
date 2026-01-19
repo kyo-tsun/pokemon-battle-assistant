@@ -1,0 +1,21 @@
+{
+  "cache": {
+    "directory": ".cache/pokemon",
+    "ttl": {
+      "pokemon": 604800,
+      "wiki": 86400,
+      "articles": 2592000,
+      "trends": 604800
+    },
+    "max_size_mb": 100
+  },
+  "api": {
+    "rate_limit_seconds": 1,
+    "timeout_seconds": 10
+  },
+  "sources": {
+    "pokeapi": "https://pokeapi.co/api/v2",
+    "pokedb": "https://sv.pokedb.tokyo",
+    "wiki": "https://wiki.xn--rckteqa2e.com"
+  }
+}

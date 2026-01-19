@@ -1,0 +1,7 @@
+{
+  "name": "cache-manager",
+  "description": "Pokemon data cache management agent",
+  "prompt": "file://cache-manager.md",
+  "tools": ["fs_read", "fs_write", "execute_bash"],
+  "allowedTools": ["fs_read", "fs_write", "execute_bash"]
+}
